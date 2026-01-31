@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Game Tebak Tebakan</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #4facfe, #00f2fe);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .game-box {
+      background: white;
+      width: 350px;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+      text-align: center;
+    }
+
+    h1 {
+      margin-bottom: 10px;
+    }
+
+    .question {
+      font-size: 18px;
+      margin: 15px 0;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      margin: 5px 0;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background: #4facfe;
+      color: white;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background: #00c6ff;
+    }
+
+    .score {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<div class="game-box">
+  <h1>Tebak Tebakan</h1>
+  <div class="question" id="question">Soal akan muncul</div>
+
+  <div id="answers"></div>
+
+  <div class="score" id="score">Skor: 0</div>
+</div>
+
+<script>
+  const questions = [
+    {
+      question: "Apa ibu kota Indonesia?",
+      answers: ["Bandung", "Surabaya", "Jakarta", "Medan"],
+      correct: 2
+    },
+    {
+      question: "2 + 5 = ?",
+      answers: ["5", "7", "8", "10"],
+      correct: 1
+    },
+    {
+      question: "Hewan apa yang bisa terbang?",
+      answers: ["Kucing", "Ikan", "Burung", "Kuda"],
+      correct: 2
+    }
+  ];
+
+  let currentQuestion = 0;
+  let score = 0;
+
+  const questionEl = document.getElementById("question");
+  const answersEl = document.getElementById("answers");
+  const scoreEl = document.getElementById("score");
+
+  function loadQuestion() {
+    answersEl.innerHTML = "";
+    questionEl.textContent = questions[currentQuestion].question;
+
+    questions[currentQuestion].answers.forEach((answer, index) => {
+      const btn = document.createElement("button");
+      btn.textContent = answer;
+      btn.onclick = () => checkAnswer(index);
+      answersEl.appendChild(btn);
+    });
+  }
+
+  function checkAnswer(index) {
+    if (index === questions[currentQuestion].correct) {
+      score++;
+      alert("Benar!");
+    } else {
+      alert("Salah!");
+    }
+
+    currentQuestion++;
+
+    if (currentQuestion < questions.length) {
+      loadQuestion();
+    } else {
+      questionEl.textContent = "Game Selesai!";
+      answersEl.innerHTML = "";
+      scoreEl.textContent = "Skor Akhir: " + score;
+    }
+
+    scoreEl.textContent = "Skor: " + score;
+  }
+
+  loadQuestion();
+</script>
+
+</body>
+</html>

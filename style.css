@@ -1,0 +1,115 @@
+/* ===============================
+   RESET DASAR
+================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ===============================
+   BODY
+================================ */
+body {
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ===============================
+   CONTAINER GAME
+================================ */
+.game-box {
+  background: #ffffff;
+  width: 360px;
+  padding: 25px;
+  border-radius: 16px;
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
+  text-align: center;
+  animation: fadeIn 0.8s ease;
+}
+
+/* ===============================
+   JUDUL
+================================ */
+.game-box h1 {
+  font-size: 26px;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+/* ===============================
+   SOAL
+================================ */
+#question {
+  font-size: 18px;
+  margin: 20px 0;
+  color: #444;
+}
+
+/* ===============================
+   JAWABAN
+================================ */
+#answers button {
+  width: 100%;
+  padding: 12px;
+  margin: 6px 0;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  background: #667eea;
+  color: #fff;
+  transition: all 0.3s ease;
+}
+
+#answers button:hover {
+  background: #5a67d8;
+  transform: scale(1.03);
+}
+
+/* ===============================
+   SKOR
+================================ */
+#score {
+  margin-top: 15px;
+  font-size: 16px;
+  font-weight: bold;
+  color: #333;
+}
+
+/* ===============================
+   ANIMASI
+================================ */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===============================
+   RESPONSIVE
+================================ */
+@media (max-width: 480px) {
+  .game-box {
+    width: 90%;
+    padding: 20px;
+  }
+
+  .game-box h1 {
+    font-size: 22px;
+  }
+
+  #question {
+    font-size: 16px;
+  }
+}
